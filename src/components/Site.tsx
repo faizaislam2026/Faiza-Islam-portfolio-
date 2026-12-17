@@ -33,7 +33,7 @@ export default function Site() {
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [errs, setErrs] = useState<Record<string, string>>({});
-  const tr = t[lang];
+  const tr = t[lang] as Record<string, string> & { nav: string[] };
 
   useEffect(() => {
     try {

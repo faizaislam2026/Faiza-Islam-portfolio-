@@ -1,7 +1,7 @@
 export type Lang = "en" | "bn";
 export const nav = ["home","about","skills","services","portfolio","experience","testimonials","faq","contact"] as const;
-type Dict = Record<string, string>;
-export const t: Record<Lang, Dict & { nav: string[] }> = {
+type Dict = { nav: string[] } & { [key: string]: string | string[] };
+export const t: Record<Lang, Dict> = {
   en: {
     nav: ["Home","About","Skills","Services","Portfolio","Experience","Testimonials","FAQ","Contact"],
     heroTitle: "Creative Design. Meaningful Experiences.",
